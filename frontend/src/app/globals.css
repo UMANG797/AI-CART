@@ -1,0 +1,112 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+}
+
+:root {
+  /* E-commerce Clean Theme - Flipkart Style */
+  --background: #f1f3f6; /* Flipkart default background */
+  --foreground: #212121; /* Text color */
+  
+  --card: #ffffff;
+  --card-foreground: #212121;
+  
+  --popover: #ffffff;
+  --popover-foreground: #212121;
+  
+  /* Primary: Flipkart Blue */
+  --primary: #2874f0;
+  --primary-foreground: #ffffff;
+  
+  /* Secondary: Flipkart Yellow/Orange for Add to Cart */
+  --secondary: #ff9f00;
+  --secondary-foreground: #ffffff;
+  
+  --muted: #f1f3f6;
+  --muted-foreground: #878787;
+  
+  --accent: #fb641b; /* Flipkart Buy Now orange */
+  --accent-foreground: #ffffff;
+  
+  --destructive: #ff6161;
+  --destructive-foreground: #ffffff;
+  
+  --border: #e0e0e0;
+  --input: #e0e0e0;
+  --ring: #2874f0;
+  
+  --radius: 0.25rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply text-foreground bg-background transition-colors duration-300 min-h-screen relative overflow-x-hidden;
+  }
+}
+
+/* Redefined Custom Utilities for E-commerce Clean Look */
+/* Mapping the old glassmorphic classes to standard white boxes */
+@layer utilities {
+  .glass {
+    @apply bg-white border border-border shadow-sm;
+  }
+  .glass-card {
+    @apply bg-white border border-border shadow-sm hover:shadow-md transition-shadow duration-300;
+  }
+  .glass-panel {
+    @apply bg-white border border-border rounded-sm p-6 shadow-sm;
+  }
+  .gradient-text {
+    @apply text-primary font-semibold;
+  }
+  .gradient-bg {
+    @apply bg-primary text-white;
+  }
+  /* Keep utility classes that might still be used structurally but remove animations */
+  .animate-float {
+    transform: none;
+    animation: none;
+  }
+  .animate-glow {
+    box-shadow: none;
+    animation: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
